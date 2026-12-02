@@ -1,4 +1,7 @@
-*.lock
+# Nix build outputs
 result
-*.swp
-.cache
+result-*
+
+# Environment / secrets
+.env
+.env.*
