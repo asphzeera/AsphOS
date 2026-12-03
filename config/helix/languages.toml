@@ -1,0 +1,74 @@
+[[language]]
+name = "nix"
+auto-format = true
+language-servers = [ "nil" ]
+formatter = { command = "alejandra" }
+
+[[language]]
+name = "java"
+auto-format = true
+language-servers = [ "jdtls" ]
+
+[[language]]
+name = "go"
+auto-format = true
+language-servers = [ "gopls" ]
+formatter = { command = "goimports" }
+
+[[language]]
+name = "html"
+auto-format = true
+language-servers = [ "vscode-html-language-server" ]
+formatter = { command = "prettier", args = ["--parser", "html"] }
+
+[[language]]
+name = "css"
+auto-format = true
+language-servers = [ "vscode-css-language-server" ]
+formatter = { command = "prettier", args = ["--parser", "css"] }
+
+[[language]]
+name = "javascript"
+auto-format = true
+language-servers = [ "typescript-language-server" ]
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "typescript"
+auto-format = true
+language-servers = [ "typescript-language-server" ]
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "json"
+auto-format = true
+language-servers = [ "vscode-json-language-server" ]
+formatter = { command = "prettier", args = ["--parser", "json"] }
+
+[[language]]
+name = "python"
+auto-format = true
+language-servers = [ "pyright" ]
+formatter = { command = "black", args = ["-", "--quiet"] }
+
+[[language]]
+name = "rust"
+auto-format = true
+language-servers = [ "rust-analyzer" ]
+
+[[language]]
+name = "c"
+auto-format = true
+language-servers = [ "clangd" ]
+
+[[language]]
+name = "cpp"
+auto-format = true
+language-servers = [ "clangd" ]
+
+[[language]]
+name = "markdown"
+auto-format = true
+language-servers = [ "marksman" ]
+formatter = { command = "prettier", args = ["--parser", "markdown"] }
+

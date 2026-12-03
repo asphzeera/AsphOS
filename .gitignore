@@ -1,7 +1,0 @@
-# Nix build outputs
-result
-result-*
-
-# Environment / secrets
-.env
-.env.*

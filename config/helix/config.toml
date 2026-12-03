@@ -1,0 +1,25 @@
+theme = "catppuccin_mocha" # Or your preferred built-in theme
+
+[editor]
+line-number = "relative"   # Great for jumping code blocks
+cursorline = true          # Highlights current line
+auto-pairs = true          # Automatically inserts matching closed brackets ()
+idle-timeout = 200         # Faster autocomplete and signature popups (ms)
+completion-trigger-len = 1 # Show completions after typing 1 character
+soft-wrap = { enable = true }
+
+[editor.cursor-shape]
+insert = "bar"             # Visual indicator for modes
+normal = "block"
+
+[editor.statusline]
+left = ["mode", "spinner", "file-name", "read-only-indicator"]
+center = ["diagnostics"]
+right = ["file-type", "position", "selections"]
+
+[editor.indent-guides]
+render = true              # Crucial visual guides for deeply nested Lisp code
+character = "┊"
+
+[keys.normal."space"]
+m = [':insert-output leaf "$(echo %{buffer_name} | sed "s|^~|$HOME|")" >/dev/tty', ":redraw"]

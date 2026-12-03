@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "target": "home-manager",
+  "channel": "nixos-26.05",
+  "apps": [
+    {
+      "attr_path": "flatpak",
+      "mode": "package"
+    },
+    {
+      "attr_path": "haruna",
+      "mode": "package"
+    },
+    {
+      "attr_path": "kdePackages.kdenlive",
+      "mode": "package"
+    },
+    {
+      "attr_path": "shotcut",
+      "mode": "package"
+    }
+  ]
+}
