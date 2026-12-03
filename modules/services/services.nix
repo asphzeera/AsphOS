@@ -8,8 +8,4 @@
       den.aspects.evolution
      ];
   };
-  den.aspects.services = {
-    includes = [
-    ];
-  };
 }

@@ -17,6 +17,7 @@
         pkgs.heroic
         pkgs.firefox
       ];
+      services.flatpak.enable = true;
     };
   };
 }

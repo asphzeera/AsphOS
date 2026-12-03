@@ -6,49 +6,68 @@
     boot.loader.grub.enable = false;
   };
 
+  den.hosts.x86_64-linux.avmonster.users = {
+    asaph = { };
+  };
+
   den.hosts.x86_64-linux.casita.users = {
     asaph = { };
+  };
+
+  den.aspects.avmonster = {
+    includes = [
+      den.aspects.niri
+      den.aspects.games
+      den.aspects.steam
+      den.aspects.config
+      den.aspects.terminal
+      den.aspects.noctalia
+      den.aspects.bluetooth
+    ];
+
+    asaph.user = { pkgs, ... }: {
+      packages = [
+        pkgs.ripgrep
+        pkgs.fd
+        pkgs.spotify
+        pkgs.gcc
+        pkgs.foot
+        pkgs.nix-search-cli
+        pkgs.obsidian
+        pkgs.tmux
+        pkgs.sox
+        pkgs.vinegar
+        pkgs.qbittorrent
+      ];
+    };
+    
+    nixos =
+      { pkgs, ... }:
+      {
+        imports = [ ./_hosts/avmonster/_nixos/avmonster.nix ];
+        programs.zsh.shellAliases.upd = "sudo nixos-rebuild switch --flake ~/av-dotfiles#avmonster --show-trace";  
+      };
   };
 
   den.aspects.casita = {
     includes = [
       den.aspects.niri
+      den.aspects.rofi
       den.aspects.apps
-      den.aspects.gaming
+      den.aspects.steam
+      den.aspects.config
       den.aspects.widgets
       den.aspects.scripts
       den.aspects.terminal
-      den.aspects.services
       den.aspects.bluetooth
     ];
 
     nixos =
       { pkgs, ... }:
       {
-        imports = [ ./_nixos/configuration.nix ];
-        environment.systemPackages = [
-          pkgs.helix
-          pkgs.tree
-          pkgs.pavucontrol
-          ((pkgs.callPackage "${sources.antigravity-nix}/pkgs/google-antigravity2.nix" {}).overrideAttrs (old: {
-            installPhase = builtins.replaceStrings
-              [ "if [ -f \"" ]
-              [ "if false && [ -f \"" ]
-              old.installPhase;
-          }))
-          (pkgs.callPackage "${sources.antigravity-nix}/pkgs/cli.nix" {})
-          (inputs.ASSella.packages.${pkgs.stdenv.hostPlatform.system}.default.overridePythonAttrs (old: {
-            propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ (with pkgs.python3Packages; [
-              rich
-              capstone
-              configobj
-              curl-cffi
-              pycryptodome
-              pyyaml
-              pysocks
-              wsproto
-            ]);
-          }))
+        imports = [
+          ./_hosts/casita/_nixos/casita.nix
+          ./_hosts/casita/_nixos/packages.nix
         ];
       };
   };

@@ -38,35 +38,29 @@
         '';
       in
       {
-        # Explorador de arquivos Thunar + plugins essenciais
         programs.thunar = {
           enable = true;
           plugins = with pkgs; [
-            thunar-archive-plugin    # Compactar / extrair via menu de contexto (usa file-roller)
-            thunar-volman            # Montagem automática de pendrives e mídias removíveis
-            thunar-media-tags-plugin # Edição de tags ID3 e renomeação em lote de áudios
+            thunar-archive-plugin
+            thunar-volman       
+            thunar-media-tags-plugin 
           ];
         };
 
-        # Persistência de preferências do Thunar (colunas, zoom, modo de exibição, barra lateral)
         programs.xfconf.enable = true;
 
-        # Serviços de backend: miniaturas (imagens/vídeos/PDF/WebP/SVG), lixeira, MTP, SMB, SFTP e montagem de discos
         services.tumbler.enable = true;
         services.gvfs.enable = true;
         services.udisks2.enable = true;
 
-        # Suporte a partições NTFS em pendrives e HDs externos
         boot.supportedFilesystems = [ "ntfs" ];
 
-        # Garante que apps Terminal=true (ex.: Helix, btop) abram corretamente no Foot ao clicar no Thunar
         xdg.terminal-exec = {
           enable = true;
           settings.default = [ "foot.desktop" ];
         };
 
         environment.systemPackages = with pkgs; [
-          # Gerenciador de arquivos compactados (integração nativa com thunar-archive-plugin) + backends CLI
           file-roller
           p7zip
           unzip
@@ -78,17 +72,15 @@
           xz
           zstd
 
-          # Miniaturas (vídeos e WebP)
           ffmpegthumbnailer
           webp-pixbuf-loader
 
-          # Visualizadores e editores leves nativos Wayland para abrir arquivos direto do Thunar
-          loupe             # Visualizador de imagens (GTK4/Libadwaita)
-          mpv               # Player de vídeo e áudio com aceleração VAAPI/NVDEC
-          papers            # Visualizador de PDF e documentos (GTK4/Libadwaita)
-          gnome-text-editor # Editor de texto gráfico opcional em "Abrir com..."
+          loupe
+          mpv              
+          papers
+          gnome-text-editor
 
-          # Utilitários essenciais de desktop e mídias removíveis
+        
           wl-clipboard
           xdg-utils
           xdg-user-dirs
@@ -97,7 +89,7 @@
           dosfstools
         ];
 
-        # Associações padrão (MIME) para abertura direta e integração com o thunar-archive-plugin
+        
         xdg.mime = {
           enable = true;
           defaultApplications = {

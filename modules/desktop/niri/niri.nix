@@ -1,9 +1,5 @@
 { den, ... }: {
 	den.aspects.niri = {
-		includes = [
-			den.aspects.rofi
-			den.aspects.thunar
-		];
 		nixos = { lib, pkgs, ... }:
 			let
 				cursorTheme = "Bibata-Modern-Classic";
@@ -48,7 +44,6 @@
 			in {
 			programs.niri.enable = true;
 
-			# Preferências globais GTK / Libadwaita / Portals via dconf
 			programs.dconf = {
 				enable = true;
 				profiles.user.databases = [
