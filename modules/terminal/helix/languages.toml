@@ -1,6 +1,6 @@
 [language-server]
 clangd = { command = "clangd" }
-jdtls = { command = "jdtls" }
+# jdtls = { command = "jdtls" }
 nil = { command = "nil" }
 nixd = { command = "nixd" }
 

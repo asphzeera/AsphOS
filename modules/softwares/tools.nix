@@ -1,6 +1,6 @@
-{}:{
+ { den, ... }:{
   den.aspects.tools = {
-    nixos = { ... }: {
+    nixos = { pkgs, ... }: {
       environment.systemPackages = with pkgs; [
         unrar-wrapper
         unar
@@ -22,6 +22,6 @@
       services = {
         tailscale.enable = true;
       };
-    }  
+    };
   };
 }

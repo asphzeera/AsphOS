@@ -1,6 +1,8 @@
 { den, inputs, ... }:{
   den.aspects.steam = {
-    includes = [ # den.aspects.sunshine ];
+    includes = [
+      # den.aspects.sunshine
+    ];
     nixos = { pkgs, ... }:{
       programs.steam = {
         enable = true;

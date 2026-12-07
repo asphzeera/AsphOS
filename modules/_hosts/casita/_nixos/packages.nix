@@ -1,4 +1,4 @@
-{ inputs, sources, pkgs, ...}: {
+{ inputs, sources }: { pkgs, ... }: {
   environment.systemPackages = [
     pkgs.tree
     pkgs.pavucontrol

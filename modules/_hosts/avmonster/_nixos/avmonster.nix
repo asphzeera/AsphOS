@@ -1,16 +1,8 @@
-{ config, pkgs, inputs, lib, ... }:
+{ config, pkgs, lib, ... }:
 
 {
-  nixpkgs.overlays = [ (import ./config/packages) ];
-
   imports = [
-    ./common.nix
-    inputs.noctalia-greeter.nixosModules.default
     ./hardware-configuration.nix
-    ./modules/kanata.nix
-    ./modules/games.nix
-    ./modules/tools.nix
-    ./modules/drums.nix
   ];
 
   boot = {
@@ -18,7 +10,11 @@
 
     plymouth = {
       enable = true;
-      themePackages = [ pkgs.adi1090x-plymouth ];
+      themePackages = [
+        (pkgs.adi1090x-plymouth-themes.override {
+          selected_themes = [ "rings" ];
+        })
+      ];
       theme = "rings";
     };
 
@@ -122,7 +118,6 @@
   ];
 
   users.users.asaph = {
-    shell = pkgs.zsh;
     extraGroups = [
       "networkmanager"
       "input"
@@ -143,19 +138,6 @@
   programs.niri.enable = true;
   programs.starship.enable = true;
   programs.zsh.enable = true;
-  programs.noctalia-greeter = {
-    enable = true;
-    settings = {
-      cursor = {
-        theme = "Bibata-Modern-Ice";
-        size = 24;
-        path = "${pkgs.bibata-cursors}/share/icons";
-      };
-      keyboard = {
-        layout = "br";
-      };
-    };
-  };
   programs.mtr.enable = true;
   programs.gnupg.agent = {
     enable = true;
@@ -165,11 +147,11 @@
   environment.systemPackages = with pkgs; [
     xwayland-satellite
     ghostty
-    zen
+    # zen # não existe no nixpkgs (vinha do overlay ./config/packages)
     swaylock
     playerctl
     brightnessctl
-    radmin-vpn-linux
+    # radmin-vpn-linux # não existe no nixpkgs; o flake em npins depende de flake-utils
   ];
 
   environment.sessionVariables = {

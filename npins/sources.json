@@ -104,6 +104,54 @@
       "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1049336.afb4584a80bb/nixexprs.tar.xz",
       "hash": "sha256-yZKt042Ab4UNEUq1/VXqSOa1uBT5aAVnub98ekbG5Jw="
     },
+    "noctalia": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "noctalia-dev",
+        "repo": "noctalia"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v5.6.0",
+      "revision": "29c2209467d339a6456515593b26103fad33bd6c",
+      "url": "https://api.github.com/repos/noctalia-dev/noctalia/tarball/refs/tags/v5.6.0",
+      "hash": "sha256-3Bt4df3TM7shQGxQbSDBjYk74oemNvRl4KT3DmLZGF4="
+    },
+    "noctalia-greeter": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "noctalia-dev",
+        "repo": "noctalia-greeter"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.7.2",
+      "revision": "482f8be3151bd598839689549a39e57c598581ee",
+      "url": "https://api.github.com/repos/noctalia-dev/noctalia-greeter/tarball/refs/tags/v1.7.2",
+      "hash": "sha256-Hjn3k+JTBRZ7vXgnxw2tZkDrAMn65BHLzw8M1KjBKxM="
+    },
+    "radmin-vpn-linux": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "baptisterajaut",
+        "repo": "radmin-vpn-linux"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.1.3",
+      "revision": "744b9bc387f12f6cbb0738ed1dc8a9cf3ad9d060",
+      "url": "https://api.github.com/repos/baptisterajaut/radmin-vpn-linux/tarball/refs/tags/v1.1.3",
+      "hash": "sha256-qxZ4efs4rzJF9YHPKYtkx1PO8qoH/9JQDpwMscDHwLo="
+    },
     "steam-src": {
       "type": "Git",
       "repository": {

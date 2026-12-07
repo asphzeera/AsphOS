@@ -72,6 +72,6 @@
         wget
         polkit_gnome
       ];
-    }
+    };
   };
 }

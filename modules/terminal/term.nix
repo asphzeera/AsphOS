@@ -24,25 +24,6 @@
         enable = true;
       };
       
-      programs.helix = {
-        enable = true;
-        extraPackages = with pkgs; [
-          nil
-          alejandra
-          jdt-language-server
-          gopls
-          gotools
-          prettier
-          typescript-language-server
-          vscode-langservers-extracted
-          pyright
-          black
-          rust-analyzer
-          clang-tools
-          marksman
-        ];
-      };
-      
       users.users.asaph.shell = pkgs.zsh;
       
       programs.direnv = {
@@ -54,11 +35,25 @@
         enable = true;
       };
       
-      environment.systemPackages = [
-        pkgs.fzf
-        pkgs.ncspot
-        pkgs.npins
-        pkgs.zsh-completions
+      environment.systemPackages = with pkgs; [
+        helix
+        nil
+        alejandra
+        jdt-language-server
+        gopls
+        gotools
+        prettier
+        typescript-language-server
+        vscode-langservers-extracted
+        pyright
+        black
+        rust-analyzer
+        clang-tools
+        marksman
+        fzf
+        ncspot
+        npins
+        zsh-completions
       ];
     };
   };

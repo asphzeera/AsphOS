@@ -67,7 +67,7 @@
       {
         imports = [
           ./_hosts/casita/_nixos/casita.nix
-          ./_hosts/casita/_nixos/packages.nix
+          (import ./_hosts/casita/_nixos/packages.nix { inherit inputs sources; })
         ];
       };
   };
